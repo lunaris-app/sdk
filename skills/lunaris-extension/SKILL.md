@@ -80,3 +80,7 @@ has it, and have `pages` return `[]`. Lunaris strips everything but basic text t
 `details(url)` may return `description` (plain text, paragraphs split by `"\n"`), `tags`,
 `status` (lowercase), `author`, `artist`, `altTitles`, `rating` (out of 10) and `bookmarks`.
 Search results may also carry `kind` and `author`.
+
+`popular(page)` and `latest(page)` may return the site's most read and most recently updated
+titles, like `search`; Browse shows them as tabs before a search, and falls back to
+`search("", page)` when a script has neither.
