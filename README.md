@@ -45,6 +45,7 @@ repo and runs it in a sandbox, so there is nothing to compile or sign.
 
    ```sh
    lunaris-ext run my-site.js search '"one piece"' 1
+   lunaris-ext run my-site.js latest 1
    lunaris-ext run my-site.js chapters '"https://my-site.com/title/123"'
    lunaris-ext run my-site.js pages '"https://my-site.com/chapter/456"'
    ```
@@ -97,6 +98,8 @@ extension({
 | `chapters(url)`       | a title's `url` from `search`       | chapters: `{ title, url }`, newest first            |
 | `pages(url)`          | a chapter's `url` from `chapters`   | image URLs, in reading order                        |
 | `details(url)`        | a title's `url` from `search`       | optional; see below                                 |
+| `popular(page)`       | `page`, starting at 1               | optional: titles, like `search`                     |
+| `latest(page)`        | `page`, starting at 1               | optional: titles, like `search`                     |
 | `text(url)`           | a chapter's `url` from `chapters`   | novels only: the chapter as HTML                    |
 
 Chapters may also carry `date`, when the chapter was published, as an ISO 8601 string such as
@@ -111,6 +114,12 @@ calls it when a title is first opened and when the user refreshes it, never duri
 background update checks. It returns any of `description` (plain text, paragraphs split by
 `"\n"`), `tags`, `status` (lowercase, such as `"ongoing"`), `author`, `artist`, `altTitles`,
 `rating` (out of 10) and `bookmarks` (followers on the source).
+
+`popular(page)` and `latest(page)` are optional: the site's most read and most recently
+updated titles. When the user opens your source in Browse without searching, Lunaris shows
+them as tabs, popular first, and hides the ones you leave out. With neither, it shows
+`search("", page)` instead, as before. Lunaris notes which of them a script has when it
+installs it.
 
 Extensions with `"novel"` in `info.kinds` implement `text(url)` instead of returning pages
 (`pages` can return `[]`). Return the chapter's HTML as the site has it: Lunaris keeps only
@@ -191,11 +200,12 @@ search(query, page) {
 },
 ```
 
-`type` is `"toggle"` (a boolean), `"select"` (one of `choices`' values) or `"text"` (a
-string up to 1000 characters). `setting` returns the user's choice, or `default` when there
-is none or it no longer fits after an update. It returns `null` for keys `info` doesn't
-list and at the script's top level, so call it inside your functions. `lunaris-ext run`
-uses the defaults.
+A `key` starts with a letter and has only letters, digits and `_`, up to 64 characters
+(`hdImages` or `hd_images`, not `hd-images`). `type` is `"toggle"` (a boolean), `"select"`
+(one of `choices`' values) or `"text"` (a string up to 1000 characters). `setting` returns
+the user's choice, or `default` when there is none or it no longer fits after an update. It
+returns `null` for keys `info` doesn't list and at the script's top level, so call it inside
+your functions. `lunaris-ext run` uses the defaults.
 
 ### Rules
 
