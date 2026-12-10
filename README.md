@@ -191,11 +191,12 @@ search(query, page) {
 },
 ```
 
-`type` is `"toggle"` (a boolean), `"select"` (one of `choices`' values) or `"text"` (a
-string up to 1000 characters). `setting` returns the user's choice, or `default` when there
-is none or it no longer fits after an update. It returns `null` for keys `info` doesn't
-list and at the script's top level, so call it inside your functions. `lunaris-ext run`
-uses the defaults.
+A `key` starts with a letter and has only letters, digits and `_`, up to 64 characters
+(`hdImages` or `hd_images`, not `hd-images`). `type` is `"toggle"` (a boolean), `"select"`
+(one of `choices`' values) or `"text"` (a string up to 1000 characters). `setting` returns
+the user's choice, or `default` when there is none or it no longer fits after an update. It
+returns `null` for keys `info` doesn't list and at the script's top level, so call it inside
+your functions. `lunaris-ext run` uses the defaults.
 
 ### Rules
 
