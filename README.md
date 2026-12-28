@@ -225,11 +225,12 @@ your functions. `lunaris-ext run` uses the defaults.
 - **Don't pretend to be the site's own pages.** If its API only answers requests from the
   site (an `Origin` or `Referer` check), read the page's answers with `render` instead of
   forging those headers. Page images are handled for you: when an image server refuses
-  Lunaris, Lunaris asks again from the hidden window, from a page on the chapter's site,
-  and keeps doing so for that server.
+  Lunaris, Lunaris asks again without a `Referer`, then from the hidden window, from a page
+  on the chapter's site, and keeps doing so for that server.
 - **Cloudflare is handled for you.** When a site shows a Cloudflare check, Lunaris solves it
   in its own browser window (asking the user if it must) and retries your request. Don't set
-  `User-Agent` or `Cookie: cf_clearance` yourself.
+  `User-Agent` or `Cookie: cf_clearance` yourself. The one exception is an API that asks apps
+  not to send a browser's `User-Agent`, as MangaDex's does: send `Lunaris`.
 - **Prefer official APIs** when a site has one (MangaDex has). They're faster, and they
   don't break when the site's layout changes.
 - **Respect the site's terms.** If they forbid scraping, say so in `info.terms`, which
